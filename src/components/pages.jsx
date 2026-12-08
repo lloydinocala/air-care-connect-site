@@ -2096,6 +2096,10 @@ export function Footer() {
         }}>
           <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>
             © {new Date().getFullYear()} Air-Care Connect / Aire Azul. {isSpanish ? 'Todos los derechos reservados.' : 'All rights reserved.'}
+            {' · '}
+            <a href="https://www.journey-hvac.com" target="_blank" rel="noopener" style={{ color: 'rgba(255,255,255,0.55)', textDecoration: 'underline' }}>
+              {isSpanish ? 'Sitio web por Journey-HVAC' : 'Website by Journey-HVAC'}
+            </a>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span style={{

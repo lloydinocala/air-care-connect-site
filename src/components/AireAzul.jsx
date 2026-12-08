@@ -1,1 +1,1 @@
-export { AireAzul as default } from './pages';
+export { HomeEs as default } from './HomeV2';
