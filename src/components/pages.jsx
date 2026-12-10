@@ -709,6 +709,7 @@ export function Contact() {
     } catch (e) { console.warn('Confirmation send error:', e); }
 
     setStatus('success');
+    if (window.jt) window.jt('booked', 'service_call');   // counted on Website Visitors in Journey
     resetForm();
   };
 
@@ -778,6 +779,7 @@ export function Contact() {
     } catch (e) { console.warn('SMS notification error:', e); }
 
     setStatus('success');
+    if (window.jt) window.jt('booked', 'callback');   // counted on Website Visitors in Journey
     resetForm();
   };
 
@@ -1652,6 +1654,7 @@ export function ContactEs() {
     } catch (e) { console.warn('Confirmation send error:', e); }
 
     setStatus('success');
+    if (window.jt) window.jt('booked', 'service_call');   // counted on Website Visitors in Journey
     resetForm();
   };
 
@@ -1721,6 +1724,7 @@ export function ContactEs() {
     } catch (e) { console.warn('SMS notification error:', e); }
 
     setStatus('success');
+    if (window.jt) window.jt('booked', 'callback');   // counted on Website Visitors in Journey
     resetForm();
   };
 
