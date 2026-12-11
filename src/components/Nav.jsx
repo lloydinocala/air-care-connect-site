@@ -20,11 +20,15 @@ const ES_FOR_EN = {
 };
 const EN_FOR_ES = Object.fromEntries(Object.entries(ES_FOR_EN).map(([en, es]) => [es, en]));
 
+// Articles are pages served by the website itself (not this app), so they open with a regular link.
+const NavLink = ({ l, style, children }) => (l.page ? <a href={l.to} style={style}>{children}</a> : <Link to={l.to} style={style}>{children}</Link>);
+
 const EN_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
   { to: '/club', label: 'Air-Care Club' },
   { to: '/about', label: 'About' },
+  { to: '/articles', label: 'Articles', page: true },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -33,6 +37,7 @@ const ES_LINKS = [
   { to: '/aire-azul/services', label: 'Servicios' },
   { to: '/aire-azul/club', label: 'Club Aire Azul' },
   { to: '/aire-azul/about', label: 'Nosotros' },
+  { to: '/aire-azul/articulos', label: 'Artículos', page: true },
   { to: '/aire-azul/contact', label: 'Contacto' },
 ];
 
@@ -111,7 +116,7 @@ export default function Nav({ menuOpen, setMenuOpen }) {
           {/* Desktop nav */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 2 }} className="desktop-nav">
             {links.map(l => (
-              <Link key={l.to} to={l.to} style={{
+              <NavLink key={l.to} l={l} style={{
                 padding: '6px 14px',
                 borderRadius: 8,
                 fontFamily: 'Poppins, sans-serif',
@@ -120,7 +125,7 @@ export default function Nav({ menuOpen, setMenuOpen }) {
                 background: isActive(l.to) ? (isSpanish ? 'rgba(224,122,95,0.08)' : 'rgba(77,184,232,0.08)') : 'transparent',
                 transition: 'all 0.2s',
                 borderBottom: isActive(l.to) ? `2px solid ${accent}` : '2px solid transparent',
-              }}>{l.label}</Link>
+              }}>{l.label}</NavLink>
             ))}
             <Link to={switchTo} style={{
               padding: '6px 14px', borderRadius: 8,
@@ -151,13 +156,13 @@ export default function Nav({ menuOpen, setMenuOpen }) {
         padding: '100px 32px 40px', gap: 4,
       }}>
         {links.map(l => (
-          <Link key={l.to} to={l.to} style={{
+          <NavLink key={l.to} l={l} style={{
             fontFamily: 'Poppins, sans-serif',
             fontSize: 24, fontWeight: 700,
             color: isActive(l.to) ? accent : '#1B3A6B',
             padding: '14px 0',
             borderBottom: '1px solid #EEF2F5',
-          }}>{l.label}</Link>
+          }}>{l.label}</NavLink>
         ))}
         <Link to={switchTo} style={{
           fontFamily: 'Poppins, sans-serif',
