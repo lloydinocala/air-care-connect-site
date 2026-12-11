@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.air-careconnect.com/sitemap.xml
+Sitemap: https://www.air-careconnect.com/articles-sitemap.xml

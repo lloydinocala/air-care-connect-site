@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/articles", "destination": "/api/articles" },
+    { "source": "/articles/:slug", "destination": "/api/articles?slug=:slug" },
+    { "source": "/aire-azul/articulos", "destination": "/api/articles?lang=es" },
+    { "source": "/aire-azul/articulos/:slug", "destination": "/api/articles?lang=es&slug=:slug" },
+    { "source": "/articles-sitemap.xml", "destination": "/api/articles?sitemap=1" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
